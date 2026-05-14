@@ -1,153 +1,316 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro</title>
-    <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro Hospitalar</title>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
 
 *{
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
 
 body{
-        font-family: Arial, Helvetica, sans-serif;
-        background:linear-gradient( to bottom, rgba(1, 15, 40, 0.95), rgba(2, 28, 68, 0.92),  rgba(4, 50, 110, 0.88)),
-            
-url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1600&auto=format&fit=crop');
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:hidden;
+    background:linear-gradient( rgba(20,15,60,0.78), rgba(35,25,90,0.80)),
 
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-    }
+    url('https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=1600&auto=format&fit=crop');
 
-        body::before{
-        content: '';
-        position: absolute;
-        width: 800px;
-        height: 800px;
-        background: radial-gradient(circle,rgba(0,180,255,0.25),transparent 70%);
-        top: -250px;
-        right: -200px;
-        z-index: 0;
-    }
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+body::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(140,0,255,0.18);
+    border-radius:50%;
+    top:-180px;
+    left:-150px;
+    filter:blur(90px);
+}
+
+body::after{
+    content:'';
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:rgba(0,140,255,0.18);
+    border-radius:50%;
+    bottom:-150px;
+    right:-120px;
+    filter:blur(90px);
+}
 
 .container{
-        position: relative;
-        z-index: 1;
-        width: 420px;
-        padding: 45px;
-        border-radius: 28px;
-        background: rgba(8, 15, 35, 0.82);
-        border: 1px solid rgba(255,255,255,0.10);
-        box-shadow:0 0 40px rgba(0,0,0,0.6),0 0 100px rgba(0,140,255,0.18);
-    }
+    position:relative;
+    z-index:1;
+    width:420px;
+    padding:45px 35px;
+    border-radius:32px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.18);
+    box-shadow:0 15px 40px rgba(0,0,0,0.35);
+}
 
-.logo{
-        text-align: center;
-        color: white;
-        font-size: 38px;
-        font-weight: bold;
-        margin-bottom: 8px;
-        letter-spacing: 1px;
-    }
+.hospital-icon{
+    width:90px;
+    height:90px;
+    margin:0 auto 20px;
+    border-radius:28px;
+    background:linear-gradient(135deg, #7b2cff, #00a2ff
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:38px;
+    box-shadow: 0 12px 28px rgba(123,44,255,0.35);
+    animation:pulse 3s infinite;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    font-size:31px;
+    font-weight:700;
+    margin-bottom:10px;
+}
 
 .subtitulo{
-        text-align: center;
-        color: #cbd5e1;
-        margin-bottom: 30px;
-        font-size: 14px;
-    }
+    text-align:center;
+    color:#d7d8f5;
+    font-size:15px;
+    line-height:1.6;
+    margin-bottom:35px;
+}
 
 form{
-        display: flex;
-        flex-direction: column;
-    }
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+
+.input-box{
+    position:relative;
+}
+
+.input-box i{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#d6d8ff;
+    font-size:15px;
+}
 
 input{
-        width: 100%;
-        padding: 15px;
-        margin-bottom: 18px;
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 14px;
-        background: rgba(255,255,255,0.06);
-        color: white;
-        font-size: 15px;
-        transition: 0.3s;
-    }
+    width:100%;
+    height:58px;
+    border:none;
+    border-radius:18px;
+    padding-left:52px;
+    background:rgba(255,255,255,0.14);
+    color:white;
+    font-size:15px;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.08);
+}
 
 input::placeholder{
-        color: #b6c2d1;
-    }
+    color:#d7d8f5;
+}
 
-input:focus{
-        outline: none;
-        border: 1px solid #00bfff;
-        box-shadow: 0 0 14px rgba(0,191,255,0.5);
-        background: rgba(255,255,255,0.10);
-    }
-
-input[type="date"]{
-        color: #b6c2d1;
-    }
+input:focus{outline:none;
+    background:rgba(255,255,255,0.18);
+    transform:scale(1.02);
+    box-shadow:0 0 0 4px rgba(123,44,255,0.22);
+}
 
 button{
-        width: 100%;
-        padding: 15px;
-        border: none;
-        border-radius: 14px;
-        background: linear-gradient(to right, #0066ff,#00cfff);
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        cursor: pointer;
-        transition: 0.3s;
-        margin-top: 5px;
-    }
+    position:relative;
+    width:100%;
+    height:62px;
+    margin-top:12px;
+    border:none;
+    border-radius:22px;
+    cursor:pointer;
+    overflow:hidden;
+    color:white;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:0.6px;
+    background:linear-gradient(135deg, #7b2cff, #00a2ff, #00d4ff);
+    background-size:300% 300%;
+    animation:gradientMove 6s ease infinite;
+    transition:transform 0.25s ease,box-shadow 0.25s ease;
+    box-shadow:0 12px 25px rgba(123,44,255,0.35),0 0 20px rgba(0,162,255,0.25);
+}
+
+button::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:70%;
+    height:100%;
+    background:linear-gradient(120deg,transparent, rgba(255,255,255,0.45),transparent);
+    transform:skewX(-25deg);
+    transition:0.7s;
+}
+
+button::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    border-radius:22px;
+    padding:2px;
+    background:linear-gradient(135deg, rgba(255,255,255,0.5), rgba(255,255,255,0)
+    );
+
+}
 
 button:hover{
-        transform: translateY(-3px);
-        box-shadow: 0 12px 25px rgba(0,195,255,0.45);
+    transform:
+    translateY(-5px)
+    scale(1.03);
+    box-shadow:0 18px 35px rgba(123,44,255,0.45),0 0 35px rgba(0,162,255,0.45);
+}
+
+button:hover::before{
+    left:150%;
+}
+
+button:active{
+    transform:scale(0.97);
+}
+
+.footer{
+    text-align:center;
+    margin-top:24px;
+    font-size:14px;
+    color:#d7d8f5;
+}
+
+.footer a{
+    color:#8cc8ff;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.footer a:hover{
+    text-decoration:underline;
+}
+
+@keyframes gradientMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
     }
 
-.rodape{
-         margin-top: 22px;
-         text-align: center;
-        color: #cbd5e1;
-        font-size: 13px;
-     }
+}
 
- .rodape a{
-        color: #00cfff;
-         text-decoration: none;
-        font-weight: bold;
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.05);
+    }
+    100%{
+        transform:scale(1);
     }
 
-.rodape a:hover{
-       text-decoration: underline;
+}
+
+@media(max-width:480px){
+
+    .container{
+        width:100%;
+        padding:35px 25px;
     }
 
-    </style>
+}
+
+</style>
 </head>
+
 <body>
 
-    <div class="container"> 
-        
+<div class="container">
+
+    <div class="hospital-icon">
+        <i class="fa-solid fa-heart-pulse"></i>
+    </div>
+
+    <h1>Cadastro Hospitalar</h1>
+
+    <div class="subtitulo">
+        Preencha seus dados para acessar
+        o sistema médico com segurança.
+    </div>
+
     <form>
 
-        <input type="text" placeholder="Nome completo">
-        <input type="email" placeholder="Email">
-        <input type="tel" placeholder="Telefone">
-        <input type="date" placeholder="Data de aniverário">
-        <input type="password" placeholder="Senha">
+        <div class="input-box">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" placeholder="Nome completo">
+        </div>
+
+        <div class="input-box">
+            <i class="fa-regular fa-id-card"></i>
+            <input type="text" placeholder="CPF">
+        </div>
+
+        <div class="input-box">
+            <i class="fa-solid fa-phone"></i>
+            <input type="tel" placeholder="Telefone">
+        </div>
+
+        <div class="input-box">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" placeholder="E-mail">
+        </div>
+
+        <div class="input-box">
+            <i class="fa-regular fa-calendar"></i>
+            <input type="date" placeholder="Data de aniversário">
+        </div>
+
+        <div class="input-box">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="Criar senha">
+        </div>
+
+        <button type="submit">
+            <i class="fa-solid fa-check"></i>
+            Finalizar Cadastro
+        </button>
 
     </form>
+</div>
 </body>
 </html>
